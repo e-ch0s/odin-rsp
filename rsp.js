@@ -17,54 +17,60 @@ let humanScore = 0;
 
 let computerScore = 0;
 
+
+
 function playRound(humanChoice, computerChoice) {
+    const message = document.querySelector(".message");
+    const uiHumanScore = document.querySelector(".humanScore");
+    const uiComputerScore = document.querySelector(".computerScore");
+    const winner = document.querySelector(".winner");
     if (humanChoice === computerChoice) {
-        console.log("Tie!");
+        message.textContent = "Tie";
     }
     else if (humanChoice === "rock") {
         if (computerChoice === "paper") {
-            console.log("You lose! Paper beats rock!");
+            message.textContent = "You lose! Paper beats rock!";
             ++computerScore;
         }
         else {
-            console.log("You win. Rock beats scissors!")
+            message.textContent = "You win. Rock beats scissors!";
             ++humanScore;
         }
     }
     else if (humanChoice === "scissors") {
         if (computerChoice === "rock") {
-            console.log("You lose! Rock beats scissors!");
+            message.textContent = "You lose! Rock beats scissors!";
             ++computerScore;
         }
         else {
-            console.log("You win! Scissors beats paper!");
+            message.textContent = "You win! Scissors beats paper!";
             ++humanScore;
         }
     }
     else {
         if (computerChoice === "scissors") {
-            console.log("You lose! Scissors beat paper!");
+            message.textContent = "You lose! Scissors beat paper!";
             ++computerScore;
         }
         else {
-            console.log("You win! Paper beats rock!");
+            message.textContent = "You win! Paper beats rock!";
             ++humanScore;
         }
     }
-}
-
-function playGame() {
-    for (let i = 0; i < 5; ++i) {
-        playRound(getHumanChoice().toLowerCase(), getComputerChoice());
-        console.log(humanScore);
-        console.log(computerScore);
+    uiHumanScore.textContent = humanScore;
+    uiComputerScore.textContent = computerScore;
+    if (humanScore === 5) {
+        winner.textContent = "Human wins!";
     }
-    if (humanScore > computerScore) {
-        console.log("Human wins!")
-    }
-    else {
-        console.log("Computer wins!");
+    else if (computerScore === 5) {
+        winner.textContent = "Computer wins!";
     }
 }
 
-playGame();
+const options = document.querySelector(".options");
+
+options.addEventListener("click", (event) => {
+    const choice = event.target.textContent;
+    playRound(choice, getComputerChoice());
+
+});
